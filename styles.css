@@ -1,0 +1,371 @@
+:root {
+    /* Mantenemos naranja para resaltar, pero suavizamos los otros */
+    --primary: #f97316; /* El naranja ahora será nuestro color de acento principal */
+    --accent: #38bdf8;  /* Un azul claro para contrastes */
+    --bg-image: url('edgar-cornejo-2SyrnA6vzDo-unsplash.jpg');
+    --card: rgba(15, 23, 42, 0.75); /* Fondo oscuro semitransparente para las tarjetas */
+    --text: #f1f5f9; /* Texto casi blanco para máxima legibilidad */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+.dark-btn {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+
+}
+    
+}
+
+.dark-btn svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.5s ease;
+}
+
+/* Efecto al pasar el ratón */
+.dark-btn:hover {
+    background: rgba(249, 115, 22, 0.1);
+    box-shadow: 0 0 15px var(--primary);
+    transform: scale(1.1);
+}
+
+/* Cuando el modo oscuro está activo, el icono puede rotar un poco */
+body.dark-mode .dark-btn svg {
+    transform: rotate(360deg);
+}
+
+
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    /* Aplicamos la imagen con un overlay oscuro para que el texto resalte más */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+/* HEADER */
+.main-header {
+    background: rgba(0, 0, 0, 0.8); /* Header casi negro sólido */
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--primary);
+
+    font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+    text-align: left;
+    font-size: 3rem;
+
+}
+
+/* Enlaces en el sidebar */
+.contacto a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Contenedor de cada línea de contacto */
+.contacto-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1.2rem;
+}
+
+/* Estilo para los SVG */
+.icon svg {
+    color: var(--primary); /* Esto usa el naranja que definimos antes */
+    flex-shrink: 0; /* Evita que el icono se aplaste si el texto es largo */
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+/* Estilo para los enlaces de contacto */
+.contacto-item a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contacto-item a:hover {
+    color: var(--primary);
+}
+
+/* Efecto hover individual para el icono */
+.contacto-item:hover .icon svg {
+    transform: scale(1.2);
+}
+
+.main-header h1 {
+    font-size: 2rem;
+}
+
+.main-header p {
+    color: var(--accent);
+    margin-top: 0.5rem;
+}
+
+/* LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.sidebar, 
+.main-content, 
+#experiencia, 
+.content-footer {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* Sombra más fuerte para dar profundidad */
+    backdrop-filter: blur(8px); /* Aumentamos el desenfoque del fondo */
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+    margin-bottom: 1rem;
+}
+
+/* Ajuste de títulos dentro de las tarjetas */
+.job {
+
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s ease, 
+                border-color 0.3s ease, 
+                background 0.3s ease;
+    
+}
+
+.sidebar:hover, 
+.main-content:hover, 
+#experiencia:hover, 
+.content-footer:hover,
+.job:hover {
+    transform: translateY(-8px); /* Eleva la tarjeta ligeramente */
+    box-shadow: 0 15px 45px rgba(249, 115, 22, 0.3); /* Crea un "glow" naranja */
+    border-color: rgba(249, 115, 22, 0.6); /* El borde se ilumina con el color primario */
+    background: rgba(15, 23, 42, 0.85); /* Se vuelve un poco más opaco para resaltar el texto */
+    cursor: default;
+}
+
+/* 3. Detalle extra para los títulos al hacer hover */
+.job:hover h3 {
+    color: var(--accent); /* Cambia el título al azul celeste al pasar el mouse */
+    transition: color 0.3s ease;
+}
+            
+.job h3, h2 {
+    color: var(--primary); /* Usamos el naranja para los títulos */
+    margin-bottom: 10px;
+}
+
+.job span.fecha {
+    color: #cbd5e1; /* Gris claro para las fechas */
+    font-weight: bold;
+}
+.job {
+    margin-bottom: 1.5rem;
+}
+
+.job h3 {
+    color: var(--primary);
+}
+
+.job span {
+    font-size: 0.9rem;
+    color: gray;
+}
+
+/* FOOTER INTERNO */
+.content-footer {
+    display: grid;
+    gap: 1rem;
+}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width: 900px) {
+
+    .layout {
+       
+        grid-template-columns: 360px 1fr; /* antes 300px */
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .content-footer {
+        grid-template-columns: 1fr;
+    }
+}
+
+.job {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s ease;
+}
+
+.job.show /* --- Sistema de Animaciones --- */
+
+/* Estado inicial: oculto y desplazado */
+.reveal {
+    opacity: 0;
+    filter: blur(5px);
+    transition: all 0.8s ease-out;
+}
+
+/* Animación desde la izquierda (para la Sidebar) */
+.reveal-left {
+    transform: translateX(-50px);
+}
+
+/* Animación desde la derecha (para el Contenido Principal) */
+.reveal-right {
+    transform: translateX(50px);
+}
+
+/* Animación desde abajo (para las tarjetas de trabajo y educación) */
+.reveal-bottom {
+    transform: translateY(40px);
+}
+
+/* Estado final: visible y en su sitio */
+.reveal.show {
+    opacity: 1;
+    transform: translate(0, 0);
+    filter: blur(0);
+}
+
+/* Retrasos para efecto cascada (staggered effect) */
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+/* ===== MODO OSCURO ===== */
+
+body.dark-mode {
+    --primary: #111827;
+    --accent: #f97316;
+    /* Gradiente profundo para modo oscuro */
+    --bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --card: rgba(30, 41, 59, 0.7);
+    --text: #f1f5f9;
+}
+
+body.dark-mode .main-header {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+#educacion a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#educacion a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.referencia-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.ref-nombre {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.ref-cargo {
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 4px;
+}
+
+.referencia-item a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.referencia-item a:hover {
+    color: var(--primary);
+}
+
+.referencia-item {
+   
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    padding-left: 0;
+    margin-left:0rem; /* alineado con los <li> de Habilidades y Tecnologías */
+    word-break: break-word;
+}
+
+.habilidades ul a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.habilidades ul a:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ... estilos anteriores ... */
+
+.sidebar section + section {
+    margin-top: 2.5rem;
+}
+
+.habilidades ul a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.habilidades ul a:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ... estilos posteriores ... */
+
+.site-footer {
+    text-align: center;
+    padding: 1.5rem 2rem;
+    margin-top: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    border-top: 1px solid var(--primary);
+    color: #94a3b8;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+}
+
+.footer-author {
+    color: var(--primary);
+    font-weight: bold;
+}
