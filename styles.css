@@ -2,6 +2,7 @@
     /* Mantenemos naranja para resaltar, pero suavizamos los otros */
     --primary: #f97316; /* El naranja ahora será nuestro color de acento principal */
     --accent: #38bdf8;  /* Un azul claro para contrastes */
+    --heading: #f97316; /* Color dedicado para títulos h2/h3 */
     --bg-image: url('edgar-cornejo-2SyrnA6vzDo-unsplash.jpg');
     --card: rgba(15, 23, 42, 0.75); /* Fondo oscuro semitransparente para las tarjetas */
     --text: #f1f5f9; /* Texto casi blanco para máxima legibilidad */
@@ -14,8 +15,8 @@
 
 .dark-btn {
     background: transparent;
-    border: 2px solid var(--primary);
-    color: var(--primary);
+    border: 2px solid var(--heading);
+    color: var(--heading);
     padding: 8px;
     border-radius: 50%;
     cursor: pointer;
@@ -38,7 +39,7 @@
 /* Efecto al pasar el ratón */
 .dark-btn:hover {
     background: rgba(249, 115, 22, 0.1);
-    box-shadow: 0 0 15px var(--primary);
+    box-shadow: 0 0 15px var(--heading);
     transform: scale(1.1);
 }
 
@@ -90,7 +91,7 @@ body {
 
 /* Estilo para los SVG */
 .icon svg {
-    color: var(--primary); /* Esto usa el naranja que definimos antes */
+    color: var(--heading); /* Usa la variable dedicada para mantener legibilidad en modo oscuro */
     flex-shrink: 0; /* Evita que el icono se aplaste si el texto es largo */
     width: 24px;
     height: 24px;
@@ -173,7 +174,7 @@ body {
 }
             
 .job h3, h2 {
-    color: var(--primary); /* Usamos el naranja para los títulos */
+    color: var(--heading); /* Usamos variable dedicada para los títulos */
     margin-bottom: 10px;
 }
 
@@ -186,7 +187,7 @@ body {
 }
 
 .job h3 {
-    color: var(--primary);
+    color: var(--heading);
 }
 
 .job span {
@@ -262,6 +263,7 @@ body {
 body.dark-mode {
     --primary: #111827;
     --accent: #f97316;
+    --heading: #fb923c; /* Naranja más claro para títulos en modo oscuro — legible sobre fondos oscuros */
     /* Gradiente profundo para modo oscuro */
     --bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     --card: rgba(30, 41, 59, 0.7);
@@ -273,7 +275,7 @@ body.dark-mode .main-header {
 }
 
 #educacion a {
-    color: var(--primary);
+    color: var(--heading);
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -291,7 +293,7 @@ body.dark-mode .main-header {
 }
 
 .ref-nombre {
-    color: var(--primary);
+    color: var(--heading);
     font-weight: bold;
 }
 
@@ -366,6 +368,6 @@ body.dark-mode .main-header {
 }
 
 .footer-author {
-    color: var(--primary);
+    color: var(--heading);
     font-weight: bold;
 }
